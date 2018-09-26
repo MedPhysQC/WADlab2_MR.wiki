@@ -1,10 +1,17 @@
-# WADlab2_MR
-Matlab based MRI analysis module for WADQC2 software
+# WADlab2_MR Module
 
+## Summary
+Matlab based MRI analysis module for WADQC2 software
 This module was compiled with Matlab 2018a for Linux and requires installation of the Matlab runtime engine.
 
-### DOWNLOAD and INSTALL MCR
-Download and install the Matlab Runtime engine (MCR) version 2018a / MCR 9.4 with:
+## Status
+Development. Config files need update.
+
+## Dependencies
+### Custom
+Matlab Component Runtime (MCR) engine.
+
+Download and install the Matlab Runtime engine (MCR) version 2018a / MCR 9.4:
 
 ```
 mkdir MCR_install
@@ -21,10 +28,39 @@ Install as WAD user.
 Also supported is the default location /usr/local/MATLAB/MATLAB_Runtime
 In this case installation of MCR requires root previleges.
 
-
-
 If the above download address isn't working locate it here:
 http://www.mathworks.com/products/compiler/mcr/index.html
+
+### Packages (apt/yum)
+For CentOS7: libXp (`sudo yum install libXp`)
+
+### Packages (pip)
+
+* pydicom
+
+## Acquisition protocol
+Refer to NVKF recommendations on QC of imaging modalities.
+
+<FIXME: Protocol descriptions to be added to this wiki.>
+
+## Selector
+
+### input data
+The analysis module expects a dicom_study.
+
+### config
+Example config file for GE is included.
+<FIXME: add Siemens, Philips and Toshiba.>
+
+Detailed description of config 
+
+### meta
+<FIXME!>
+
+### rules
+<FIXME!>
+
+## Analysis
 
 
 
