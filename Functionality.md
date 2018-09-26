@@ -111,17 +111,17 @@ Images to check the integrity of the analysis are provided: an edge image and th
 ### WAD_MR_SNR
 Calculate SNR, ghosting en signaal (B1) uniformity.
 
-* SNR
+* **SNR ** - 
 SNR is calculated by dividing the mean value of the signal S of a large ROI inside the phantom by the SD of an ROI in the background. The SD is calculated over all pixels that are outside the phantom within 4 ROIs in the corners of the image. The calculated ratio S / SD is multiplied by a factor 0.655 to correct for the fact that a magnitude image is used. Thus:
 SNR = 0.655 * S / SD
 The phantom ROI size, and the background ROI size and position are configurable.
 
-* Ghosting
+* **Ghosting** - 
 For the calculation of ghosting G the ACR definition is used:
 G = 100% * (Sghost - Sbckg) / (2.0 * S)
 Where Sghost is the average signal over the ghost ROI (rectangular, next to phantom), the highest signal is taken from the two ROIs on both sides of the phantom. Sbckg is the average signal of the ROIs in the 4 corners of the image, and S is the signal in the phantom.
 
-* Signaal (B1) uniformiteit
+* **Signal (B1) uniformity** - 
 For the signal uniformity U the ACR definition is also maintained. The maximum (Smax) and minimum (Smin) signal value is searched for within a small ROI (size 1/10 of the phantom ROI), where the search area is limited to the phantom ROI.
 U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )  
 
