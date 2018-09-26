@@ -1,10 +1,10 @@
-De analysemodule WAD_MR voor WAD software is bedoeld voor analyse van opnames van het ACR fantoom, maar diverse onderdelen ('acties') zijn ook bruikbaar voor andere fantomen. De module is getest voor GE, Philips, Siemens en Toshiba MRI scanners.  
-De analysemodule kent onderstaande acties:
-
-This analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
+The WADlab2_MR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
 [ACR large phantom guidance](https://www.acraccreditation.org/-/media/ACRAccreditation/Documents/MRI/LargePhantomGuidance.pdf?la=en)
 are implemented in this Matlab module. The module has been tested for GE, Philips, Siemens and Toshiba MRI scanners for the standard ACR scan protocol.
+This repository contains the compiled Matlab code. The source code can be found here: 
+[https://github.com/wadqc/WAD_AnalysisMatlab](https://github.com/wadqc/WAD_AnalysisMatlab)
 
+Implemented actions are
 1. [WAD_MR_TxAmplFreq](WAD_MR#wad_mr_txamplfreq): Transmitter amplitude andfrequentie from the DICOM header.
 1. [WAD_MR_geomXY](WAD_MR#wad_mr_geomxy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse slice is used.
 1. [WAD_MR_geomZ](WAD_MR#wad_mr_geomz): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
@@ -103,26 +103,26 @@ This action consists of the following seven steps:
      Each shortest distance (center pixel - edge) is visualized in the output by a red line.
 
 _Results of the analysis_
-* Geometrie Z - Lengte [mm]: lengte van het fantoom
-* Geometrie Z - Rotatie [graden]: in-plane rotatie van het fantoom (geen actie limiet)
+* Geometrie Z - Lengte [mm]: length of the phantom
+* Geometrie Z - Rotatie [graden]: in-plane rotation of the phantom (no action limit)
 
-Op resultaten niveau 2 worden 2 afbeeldingen getoond waarmee te controleren is of de analyse goed is verlopen: een edge beeld en het normale beeld, beiden met daarop de gefitte rand in rood, en de indicatie welk deel van de rand gefit is in blauw.
+Images to check the integrity of the analysis are provided: an edge image and the regular image, both with the fitted edge as overlay in red, and an indication which part of the edge was fitted in blue.
 
 ### WAD_MR_SNR
-Deze actie berekent SNR, ghosting en signaal (B1) uniformiteit.
+Calculate SNR, ghosting en signaal (B1) uniformity.
 
 * SNR
-SNR wordt berekend door de gemiddelde waarde van het signaal S van een grote ROI in het fantoom te delen door de SD van een ROI in de achtergrond. De SD wordt berekend over alle pixels die binnen de 4 ROI's buiten het fantoom liggen, in de hoeken van het beeld. De berekende ratio S/SD wordt met een factor 0.655 vermenigvuldigd om te corrigeren voor het feit dat er een magnitude beeld gebruikt wordt. Dus:  
-SNR = 0.655 * S/SD  
-De fantoom ROI grootte, en de achtergrond ROI grootte en positie zijn configureerbaar.
+SNR is calculated by dividing the mean value of the signal S of a large ROI inside the phantom by the SD of an ROI in the background. The SD is calculated over all pixels that are outside the phantom within 4 ROIs in the corners of the image. The calculated ratio S / SD is multiplied by a factor 0.655 to correct for the fact that a magnitude image is used. Thus:
+SNR = 0.655 * S / SD
+The phantom ROI size, and the background ROI size and position are configurable.
 
 * Ghosting
-Voor de berekening van ghosting G wordt de ACR definitie aangehouden:  
-G = 100% * ( Sghost - Sbckg ) / (2.0 * S)  
-Waarbij Sghost de gemidddelde signaal is over de ghost ROI (rechthoekig, naast fantoom), van de twee ROI's aan beide zijden van het fantoom wordt het hoogste signaal genomen. Sbckg is het gemiddelde signaal van de ROI's in de 4 hoeken van het beeld, en S is het signaal in het fantoom.
+For the calculation of ghosting G the ACR definition is used:
+G = 100% * (Sghost - Sbckg) / (2.0 * S)
+Where Sghost is the average signal over the ghost ROI (rectangular, next to phantom), the highest signal is taken from the two ROIs on both sides of the phantom. Sbckg is the average signal of the ROIs in the 4 corners of the image, and S is the signal in the phantom.
 
 * Signaal (B1) uniformiteit
-Voor de signaal uniformiteit U wordt ook de ACR definitie aangehouden. Gezocht wordt naar de maximale (Smax) en minimale (Smin) signaalwaarde binnen een kleine ROI (grootte 1/10 van de fantoom ROI), waarbij het zoekgebied zich beperkt tot de fantoom ROI.  
+For the signal uniformity U the ACR definition is also maintained. The maximum (Smax) and minimum (Smin) signal value is searched for within a small ROI (size 1/10 of the phantom ROI), where the search area is limited to the phantom ROI.
 U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )  
 
 
