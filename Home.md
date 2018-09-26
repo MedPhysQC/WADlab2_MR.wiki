@@ -32,7 +32,8 @@ If the above download address isn't working locate it here:
 http://www.mathworks.com/products/compiler/mcr/index.html
 
 ### Packages (apt/yum)
-For CentOS7: libXp (`sudo yum install libXp`)
+* Ubuntu 16.04: none
+* CentOS 7: libXp (`sudo yum install libXp`)
 
 ### Packages (pip)
 
@@ -52,15 +53,16 @@ The analysis module expects a dicom_study.
 Example config file for GE is included.
 <FIXME: add Siemens, Philips and Toshiba.>
 
-Detailed description of config 
+Detailed description of config can be found on the [Functionality](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality) page.
 
 ### meta
-<FIXME!>
+Default functionality.
 
 ### rules
-<FIXME!>
+Default functionality.
 
 ## Analysis
+Detailed description of analysis can be found on the [Functionality](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality) page.
 
 
 
