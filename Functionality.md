@@ -128,24 +128,24 @@ U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )
 
 _Results of the analysis_
 * Combined coils - SNR: SNR
-* Row - Ghosting [%]: ghosting in horizontale richting
-* Col - Ghosting [%]: ghosting in horizontale richting
-* Fasecoderingsrichting: uit DICOM header, informatie voor interpretatie van ghosting.
-* Image - Uniformity [%]: uniformiteit
+* Row - Ghosting [%]: ghosting in horizontal direction
+* Col - Ghosting [%]: ghosting in vertical direction
+* Phase encoding direction: from DICOM header, information to aid interpretation of ghosting.
+* Image - Uniformity [%]: B1 uniformity
 
 
 ### WAD_MR_SNR_MultiChannel
-SNR berekend volgens WAD_MR_SNR, per spoel element van een phased array spoel. De spoel beelden moeten apart bewaard kunnen worden om deze berekening te maken, dit is alleen bij Siemens op een standaard manier mogelijk. Bij de andere fabrikanten is toegang tot Service of Research mode noodzakelijk. Actielimieten zijn momenteel niet mogelijk.
+SNR calculated similar to WAD_MR_SNR, per coil element of a phased array coil. The coil images have to be saved separately to make this calculation, this is only possible with Siemens in a standard way. With the other manufacturers, access to Service or Research mode is necessary.
 
 ### WAD_MR_B0_uniformity
-Berekening van uniformiteit van het B0 veld. Aangezien dit zeer fabrikant-specifiek is, zijn er implementaties per fabrikant gemaakt. In de configuratie file moet worden aangegeven welke "read" functie er gebruikt moet worden. Momenteel zijn geimplementeerd:
-* `PhilipsDoubleEcho` Voor product versie protocol gradient echo met 2 echo tijden, en fase beelden.  
-TODO: Inlezen B0 map van een DIXON sequentie.
-* `SiemensPhaseDifference` Voor product versie B0-map, valt onder fMRI licensie. Let op dat de B0 map alleen met 2e orde shim mogelijk is (indien aanwezig) waardoor aanwezige verstoringen worden 'weggeshimt'.
-* `SiemensServiceStimEcho` Voor de service sequentie met stimulated echo's, dit geeft alleen een resultaat als beeld, maar geen getal.
-* `GE_VUMC_custom` Custom sequentie VUmc in research mode
-* `GE_B0map` Type-in product sequentie GE (scant alleen in iso-centrum)
-* `ToshibaAAS` Product auto shim. Wordt standaard niet met DICOM send verstuurd, vereist daarom speciale instelling DICOM node op de scanner
+Calculation of uniformity of the B0 field. Since this is very manufacturer-specific, implementations have been made per manufacturer. The configuration file must indicate which "action" function is to be used. Currently implemented:
+* `PhilipsDoubleEcho` For product version protocol gradient echo with 2 echo times, and phase images.
+TODO: Import B0 map from a DIXON sequence.
+* `SiemensPhaseDifference` For product version B0-folder, it falls under fMRI license. Note that the B0 map is only possible with 2nd order shim (if available), so that existing disruptions are 'scammed away'.
+* `SiemensServiceStimEcho` For the service sequence with stimulated echoes, this only gives a result as an image, but not a number.
+* `GE_VUMC_custom` Custom sequence VUmc in research mode
+* `GE_B0map` Type-in ​​product sequence GE (scans only in iso-center)
+* `ToshibaAAS` Product car shim. By default, it is not sent with DICOM send, therefore requires special setting DICOM node on the scanner
 
 ## Configuratie file
 ### Acties
