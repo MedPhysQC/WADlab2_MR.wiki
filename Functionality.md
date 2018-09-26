@@ -111,7 +111,7 @@ Images to check the integrity of the analysis are provided: an edge image and th
 ### WAD_MR_SNR
 Calculate SNR, ghosting en signaal (B1) uniformity.
 
-* **SNR ** - 
+* **SNR** - 
 SNR is calculated by dividing the mean value of the signal S of a large ROI inside the phantom by the SD of an ROI in the background. The SD is calculated over all pixels that are outside the phantom within 4 ROIs in the corners of the image. The calculated ratio S / SD is multiplied by a factor 0.655 to correct for the fact that a magnitude image is used. Thus:
 SNR = 0.655 * S / SD
 The phantom ROI size, and the background ROI size and position are configurable.
