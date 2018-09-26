@@ -68,5 +68,5 @@ Detailed description of analysis can be found on the [Functionality](https://git
 
 ***
 
-**Source code**
+### Source code
 The source code of this module is at [https://github.com/wadqc/WAD_AnalysisMatlab](https://github.com/wadqc/WAD_AnalysisMatlab). WADlab2_MG [WAD_MG] may also be found in this repository.
