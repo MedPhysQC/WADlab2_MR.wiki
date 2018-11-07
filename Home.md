@@ -32,7 +32,7 @@ If the above download address isn't working locate it here:
 http://www.mathworks.com/products/compiler/mcr/index.html
 
 ### Packages (apt/yum)
-* Ubuntu 16.04: none
+* Ubuntu 16.04: libxt6 (`sudo apt-get install libxt6`)
 * CentOS 7: libXp (`sudo yum install libXp`)
 
 ### Packages (pip)
