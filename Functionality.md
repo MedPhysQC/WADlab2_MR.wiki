@@ -5,12 +5,12 @@ This repository contains the compiled Matlab code. The source code can be found 
 [https://github.com/wadqc/WAD_AnalysisMatlab](https://github.com/wadqc/WAD_AnalysisMatlab)
 
 Implemented actions are
-1. [WAD_MR_TxAmplFreq](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_txamplfreq): Transmitter amplitude andfrequentie from the DICOM header.
-1. [WAD_MR_geomXY](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_geomxy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse slice is used.
-1. [WAD_MR_geomZ](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_geomz): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
-1. [WAD_MR_SNR](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_snr): SNR of the (phased array: combined coils) image, ghosting en signal (B1) uniformity.
-1. [WAD_MR_SNR_MultiChannel](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_multichannel): SNR analysis for each coil element of a phased array coil.
-1. [WAD_MR_B0_uniformity](https://github.com/MedPhysQC/WADlab2_MR/wiki/Functionality#wad_mr_b0_uniformity): Uniformity of the static (B0) field.
+1. [WAD_MR_TxAmplFreq](WAD_MR#wad_mr_txamplfreq): Transmitter amplitude andfrequentie from the DICOM header.
+1. [WAD_MR_geomXY](WAD_MR#wad_mr_geomxy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse slice is used.
+1. [WAD_MR_geomZ](WAD_MR#wad_mr_geomz): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
+1. [WAD_MR_SNR](WAD_MR#wad_mr_snr): SNR of the (phased array: combined coils) image, ghosting en signal (B1) uniformity.
+1. [WAD_MR_SNR_MultiChannel](WAD_MR#wad_mr_multichannel): SNR analysis for each coil element of a phased array coil.
+1. [WAD_MR_B0_uniformity](WAD_MR#wad_mr_b0_uniformity): Uniformity of the static (B0) field.
 
 For a description of the scan protocol please refer to the NVKF recommendations for QC of MRI.
 [TO DO: add scan protocol descriptions]
